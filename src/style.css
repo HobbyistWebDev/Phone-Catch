@@ -1,13 +1,13 @@
 body {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   min-height: 100dvh;
   text-align: center;
+  margin: 0px;
 }
 
 
 
-.PlayButton {
+#PlayButton {
   margin-top: auto;
 }
