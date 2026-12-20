@@ -1,1 +1,1 @@
-if('serviceWorker' in navigator) navigator.serviceWorker.register('/phone-catch/dev-sw.js?dev-sw', { scope: '/phone-catch/', type: 'classic' })
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/Phone-Catch/dev-sw.js?dev-sw', { scope: '/Phone-Catch/', type: 'classic' })

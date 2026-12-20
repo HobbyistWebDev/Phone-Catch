@@ -22,13 +22,13 @@ export default defineConfig({
         start_url: "/Phone-Catch/",
         icons: [
           {
-            src: "192x192_Icon.png",
+            src: "./192x192_Icon.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "any"
           }, 
           {
-            src: "512x512_Icon.png",
+            src: "./512x512_Icon.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any"
