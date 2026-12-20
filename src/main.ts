@@ -11,7 +11,9 @@ let session_id: null | number = null
 const session_dur = 10000
 let session_curr_time = session_dur
 
-let highScore = 0
+const savedHighScore = localStorage.getItem("HighScore")
+let highScore = savedHighScore === null ? 0 : Number(savedHighScore)
+highScoreHeader.textContent = "Best: " + highScore.toFixed(2) + " m"
 let score = 0
 
 const fallAnalyzer = new FallAnalyzer(4.5, 10, 15)
@@ -42,6 +44,7 @@ fallAnalyzer.onLandStop = () => {
   if (score > highScore) {
     highScore = score
     highScoreHeader.textContent = "Best: " + score.toFixed(2) + " m"
+    localStorage.setItem("HighScore", String(highScore))
   }
   handlePlay()
 }
