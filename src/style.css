@@ -1,13 +1,65 @@
+@font-face {
+  font-family: "SpaceGrotesk";
+  src: url("./assets/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
   text-align: center;
+  font-family: "SpaceGrotesk";
   margin: 0px;
+  background-color: #13161b;
 }
 
+#Title {
+  color: white;
+  font-size: 3rem;
+  margin-bottom: 32px;
+}
 
+#TimerVisual {
+  aspect-ratio: 1;
+  width: auto;
+  margin: 16px;
+
+}
+
+#Score {
+  color: white;
+  font-size: 3.5rem;
+}
+
+#HighScore {
+  color: rgb(200 200 200);
+}
 
 #PlayButton {
+  border: none;
   margin-top: auto;
+  margin-bottom: 8px;
+  margin-left: 16px;
+  margin-right: 16px;
+  padding: 16px;
+  border-radius: 999px;
+  font-family: "SpaceGrotesk";
+  font-weight: bold;
+  background-color: white;
+  font-size: 2rem;
+}
+
+#Instructions {
+  margin-top: 4px;
+  color: rgb(200 200 200);
+  font-size: 1rem;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
 }

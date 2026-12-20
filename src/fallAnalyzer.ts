@@ -3,6 +3,7 @@ export default class FallAnalyzer
     time = 0
     falling = false
     onLandStop = () => {}
+    canPush = false
 
     thresh: number
     readonly samplesToFall: number
@@ -20,6 +21,7 @@ export default class FallAnalyzer
 
     push(data: DeviceMotionEventAcceleration, interval: number)
     {
+        if (!this.canPush) {return}
         if (data.x === null) {return}
         const mag = Math.hypot(...Object.values(data))
         if (mag < this.thresh) {
@@ -36,6 +38,7 @@ export default class FallAnalyzer
         }
 
         if (this.falling && mag > this.thresh && this.currentAllowance <= 0) {
+            this.canPush = false
             this.onLandStop()
         } else if (this.falling && mag > this.thresh) {
             this.currentAllowance -= 1
@@ -53,6 +56,7 @@ export default class FallAnalyzer
         this.falling = false
         this.fallingSamples = 0
         this.currentAllowance = this.allowance
+        this.canPush = true
     }
 
     getHeight()
