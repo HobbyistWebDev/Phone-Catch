@@ -10,6 +10,7 @@ const hasLocalCerts = fs.existsSync(keyPath) && fs.existsSync(certPath)
 export default defineConfig({
   plugins: [
     VitePWA({
+      scope: "/Phone-Catch/",
       registerType: "autoUpdate",
       includeAssets: ["192x192_Icon.png", "512x512_Icon.png"],
       manifest: {
@@ -40,7 +41,7 @@ export default defineConfig({
       }
     })
   ],
-
+  
   base: "/Phone-Catch/",
   resolve: {
     alias: {
